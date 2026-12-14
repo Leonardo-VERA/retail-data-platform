@@ -1,0 +1,7 @@
+.venvDM
+.venvDW/
+data/
+__pycache__/
+.venv
+.venv/
+.env
