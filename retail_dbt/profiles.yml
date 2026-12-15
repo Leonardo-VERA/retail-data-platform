@@ -1,0 +1,12 @@
+retail_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('RETAIL_POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('RETAIL_POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('RETAIL_POSTGRES_USER', 'admin') }}"
+      password: "{{ env_var('RETAIL_POSTGRES_PASSWORD', 'admin123') }}"
+      dbname: retail_dw
+      schema: dbt_stg
+      threads: 4

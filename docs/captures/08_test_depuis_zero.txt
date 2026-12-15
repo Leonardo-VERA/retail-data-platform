@@ -1,0 +1,100 @@
+Création d’un environnement Python neuf et installation des dépendances.
+Dépendances installées.
+Projet Docker temporaire : retail-tp-test-retail-tp-8gmrjn ; port : 56967
+ Network retail-tp-test-retail-tp-8gmrjn_default Creating 
+ Network retail-tp-test-retail-tp-8gmrjn_default Created 
+ Volume retail-tp-test-retail-tp-8gmrjn_pgdata Creating 
+ Volume retail-tp-test-retail-tp-8gmrjn_pgdata Created 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Creating 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Created 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Starting 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Started 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Waiting 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Healthy 
+Génération des sources :
+20000 59722
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE SCHEMA
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+Contrôles et ingestion :
+commandes (20000, 4) {'commande_id': 0, 'client_id': 0, 'magasin_id': 0, 'date_commande': 0}
+Doublons : 0
+lignes_commandes (59722, 6) {'ligne_id': 0, 'commande_id': 0, 'produit_id': 0, 'quantite': 0, 'prix_unitaire': 0, 'cout_unitaire': 0}
+Doublons : 0
+produits (500, 7) {'produit_id': 0, 'nom': 0, 'categorie': 0, 'sous_categorie': 0, 'marque': 0, 'prix': 0, 'cout': 0}
+Doublons : 0
+clients (5000, 4) {'client_id': 0, 'nom': 0, 'ville': 0, 'segment': 0}
+Doublons : 0
+magasins (20, 4) {'magasin_id': 0, 'nom': 0, 'ville': 0, 'region': 0}
+Doublons : 0
+Chargement du modèle :
+INSERT 0 730
+INSERT 0 5000
+INSERT 0 500
+INSERT 0 20
+INSERT 0 59722
+Exécution de toutes les analyses :
+Création puis réexécution des vues :
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+CREATE VIEW
+Contrôles finaux :
+    table_name    
+------------------
+ clients
+ commandes
+ lignes_commandes
+ magasins
+ produits
+(5 rows)
+
+        table_name        | lignes 
+--------------------------+--------
+ dim_produit              |    500
+ dim_magasin              |     20
+ dim_date                 |    730
+ dim_client               |   5000
+ staging.lignes_commandes |  59722
+ fact_ventes              |  59722
+(6 rows)
+
+ incoherences_ca_cout_marge 
+----------------------------
+                          0
+(1 row)
+
+ kpi_global | mois | regions | categories | top_produits | magasins 
+------------+------+---------+------------+--------------+----------
+          1 |   23 |       5 |          4 |           10 |       20
+(1 row)
+
+ chiffre_affaires | cout_total  | marge_totale | nombre_commandes | nombre_clients | quantite_vendue | panier_moyen 
+------------------+-------------+--------------+------------------+----------------+-----------------+--------------
+     140538248.00 | 90567952.36 |  49970295.64 |            20000 |           4905 |          179043 |      7026.91
+(1 row)
+
+DO
+NOTICE:  Contrôles du TP réussis
+Le parcours complet depuis une base et un environnement Python neufs a réussi.
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Stopping 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Stopped 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Removing 
+ Container retail-tp-test-retail-tp-8gmrjn-postgres-1 Removed 
+ Volume retail-tp-test-retail-tp-8gmrjn_pgdata Removing 
+ Network retail-tp-test-retail-tp-8gmrjn_default Removing 
+ Volume retail-tp-test-retail-tp-8gmrjn_pgdata Removed 
+ Network retail-tp-test-retail-tp-8gmrjn_default Removed 

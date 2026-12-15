@@ -1,0 +1,16 @@
+               List of relations
+ Schema  |         Name         | Type | Owner 
+---------+----------------------+------+-------
+ serving | kpi_global           | view | admin
+ serving | performance_magasins | view | admin
+ serving | top_produits         | view | admin
+ serving | ventes_mensuelles    | view | admin
+ serving | ventes_par_categorie | view | admin
+ serving | ventes_par_region    | view | admin
+(6 rows)
+
+ chiffre_affaires | cout_total  | marge_totale | nombre_commandes | nombre_clients | quantite_vendue | panier_moyen 
+------------------+-------------+--------------+------------------+----------------+-----------------+--------------
+     140538248.00 | 90567952.36 |  49970295.64 |            20000 |           4905 |          179043 |      7026.91
+(1 row)
+

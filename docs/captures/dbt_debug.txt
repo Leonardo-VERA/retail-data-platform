@@ -1,0 +1,37 @@
+12:04:31  Running with dbt=1.11.17
+12:04:31  dbt version: 1.11.17
+12:04:31  python version: 3.11.8
+12:04:31  python path: /tmp/retail-tp-8gmrJn/.venv/bin/python
+12:04:31  os info: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+12:04:31  Using profiles dir at /home/leonardo/code/perso/retail-data-platform/retail_dbt
+12:04:31  Using profiles.yml file at /home/leonardo/code/perso/retail-data-platform/retail_dbt/profiles.yml
+12:04:31  Using dbt_project.yml file at /home/leonardo/code/perso/retail-data-platform/retail_dbt/dbt_project.yml
+12:04:31  adapter type: postgres
+12:04:31  adapter version: 1.11.0
+12:04:31  Configuration:
+12:04:31    profiles.yml file [OK found and valid]
+12:04:31    dbt_project.yml file [OK found and valid]
+12:04:31  Required dependencies:
+12:04:31   - git [OK found]
+
+12:04:31  Connection:
+12:04:31    host: localhost
+12:04:31    port: 5432
+12:04:31    user: admin
+12:04:31    database: retail_dw
+12:04:31    schema: dbt_stg
+12:04:31    connect_timeout: 10
+12:04:31    role: None
+12:04:31    search_path: None
+12:04:31    keepalives_idle: 0
+12:04:31    sslmode: None
+12:04:31    sslcert: None
+12:04:31    sslkey: None
+12:04:31    sslrootcert: None
+12:04:31    application_name: dbt
+12:04:31    autocommit: False
+12:04:31    retries: 1
+12:04:31  Registered adapter: postgres=1.11.0
+12:04:31    Connection test: [OK connection ok]
+
+12:04:31  All checks passed!

@@ -1,7 +1,10 @@
+import os
+
 import pandas as pd
 from sqlalchemy import create_engine
 
-base = "postgresql+psycopg2://admin:admin123@localhost:5432/"
+base = ("postgresql+psycopg2://admin:admin123@localhost:"
+        + os.environ.get("RETAIL_POSTGRES_PORT", "5432") + "/")
 oltp = create_engine(base + "retail_oltp")
 dw = create_engine(base + "retail_dw")
 

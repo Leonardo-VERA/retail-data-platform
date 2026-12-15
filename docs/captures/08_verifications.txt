@@ -1,0 +1,36 @@
+    table_name    
+------------------
+ clients
+ commandes
+ lignes_commandes
+ magasins
+ produits
+(5 rows)
+
+        table_name        | lignes 
+--------------------------+--------
+ dim_magasin              |     20
+ dim_produit              |    500
+ dim_date                 |    730
+ dim_client               |   5000
+ staging.lignes_commandes |  59722
+ fact_ventes              |  59722
+(6 rows)
+
+ incoherences_ca_cout_marge 
+----------------------------
+                          0
+(1 row)
+
+ kpi_global | mois | regions | categories | top_produits | magasins 
+------------+------+---------+------------+--------------+----------
+          1 |   23 |       5 |          4 |           10 |       20
+(1 row)
+
+ chiffre_affaires | cout_total  | marge_totale | nombre_commandes | nombre_clients | quantite_vendue | panier_moyen 
+------------------+-------------+--------------+------------------+----------------+-----------------+--------------
+     140538248.00 | 90567952.36 |  49970295.64 |            20000 |           4905 |          179043 |      7026.91
+(1 row)
+
+DO
+NOTICE:  Contrôles du TP réussis

@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendrier 2025-2026 enrichi des jours fériés nationaux métropolitains.
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+      - name: date_complete
+        data_tests: [not_null, unique]
+  - name: dim_client
+    columns:
+      - name: client_key
+        data_tests: [not_null, unique]
+      - name: client_id
+        data_tests: [not_null, unique]
+  - name: dim_produit
+    columns:
+      - name: produit_key
+        data_tests: [not_null, unique]
+      - name: produit_id
+        data_tests: [not_null, unique]
+  - name: dim_magasin
+    columns:
+      - name: magasin_key
+        data_tests: [not_null, unique]
+      - name: magasin_id
+        data_tests: [not_null, unique]
+  - name: fact_ventes
+    description: Une ligne par ligne de commande ; montants en euros HT.
+    columns:
+      - name: vente_key
+        data_tests: [not_null, unique]
+      - name: ligne_id
+        data_tests: [not_null, unique]
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: client_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_client')
+                field: client_key
+      - name: produit_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_produit')
+                field: produit_key
+      - name: magasin_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_magasin')
+                field: magasin_key
+
+seeds:
+  - name: jours_feries_fr
+    description: Jours fériés nationaux en France métropolitaine en 2025 et 2026.
+    columns:
+      - name: date_ferie
+        data_tests: [not_null, unique]

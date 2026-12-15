@@ -1,0 +1,2 @@
+ERROR:  duplicate key value violates unique constraint "dim_date_pkey"
+DETAIL:  Key (date_key)=(20250101) already exists.

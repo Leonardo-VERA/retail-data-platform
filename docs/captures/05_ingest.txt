@@ -1,0 +1,10 @@
+commandes (20000, 4) {'commande_id': 0, 'client_id': 0, 'magasin_id': 0, 'date_commande': 0}
+Doublons : 0
+lignes_commandes (59722, 6) {'ligne_id': 0, 'commande_id': 0, 'produit_id': 0, 'quantite': 0, 'prix_unitaire': 0, 'cout_unitaire': 0}
+Doublons : 0
+produits (500, 7) {'produit_id': 0, 'nom': 0, 'categorie': 0, 'sous_categorie': 0, 'marque': 0, 'prix': 0, 'cout': 0}
+Doublons : 0
+clients (5000, 4) {'client_id': 0, 'nom': 0, 'ville': 0, 'segment': 0}
+Doublons : 0
+magasins (20, 4) {'magasin_id': 0, 'nom': 0, 'ville': 0, 'region': 0}
+Doublons : 0

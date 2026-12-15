@@ -1,0 +1,68 @@
+version: 2
+
+sources:
+  - name: retail_staging
+    description: Données sources contrôlées par ingest.py et chargées dans staging.
+    schema: staging
+    tables:
+      - name: commandes
+        columns:
+          - name: commande_id
+            data_tests: [not_null, unique]
+          - name: client_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('retail_staging', 'clients')
+                    field: client_id
+          - name: magasin_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('retail_staging', 'magasins')
+                    field: magasin_id
+          - name: date_commande
+            data_tests: [not_null]
+      - name: lignes_commandes
+        columns:
+          - name: ligne_id
+            data_tests: [not_null, unique]
+          - name: commande_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('retail_staging', 'commandes')
+                    field: commande_id
+          - name: produit_id
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('retail_staging', 'produits')
+                    field: produit_id
+      - name: produits
+        columns:
+          - name: produit_id
+            data_tests: [not_null, unique]
+      - name: clients
+        columns:
+          - name: client_id
+            data_tests: [not_null, unique]
+      - name: magasins
+        columns:
+          - name: magasin_id
+            data_tests: [not_null, unique]
+
+  - name: sql_serving
+    description: Référence issue du parcours SQL pur pour le test de comparaison.
+    schema: serving
+    tables:
+      - name: kpi_global
+      - name: ventes_mensuelles
+      - name: ventes_par_region
+      - name: ventes_par_categorie
+      - name: top_produits
+      - name: performance_magasins

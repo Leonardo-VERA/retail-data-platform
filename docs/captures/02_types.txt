@@ -1,0 +1,29 @@
+    table_name    |  column_name   |    data_type     
+------------------+----------------+------------------
+ clients          | client_id      | text
+ clients          | nom            | text
+ clients          | ville          | text
+ clients          | segment        | text
+ commandes        | commande_id    | bigint
+ commandes        | client_id      | text
+ commandes        | magasin_id     | text
+ commandes        | date_commande  | date
+ lignes_commandes | ligne_id       | bigint
+ lignes_commandes | commande_id    | bigint
+ lignes_commandes | produit_id     | text
+ lignes_commandes | quantite       | bigint
+ lignes_commandes | prix_unitaire  | bigint
+ lignes_commandes | cout_unitaire  | double precision
+ magasins         | magasin_id     | text
+ magasins         | nom            | text
+ magasins         | ville          | text
+ magasins         | region         | text
+ produits         | produit_id     | text
+ produits         | nom            | text
+ produits         | categorie      | text
+ produits         | sous_categorie | text
+ produits         | marque         | text
+ produits         | prix           | bigint
+ produits         | cout           | double precision
+(25 rows)
+

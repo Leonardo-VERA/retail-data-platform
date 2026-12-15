@@ -3,3 +3,6 @@ data/
 __pycache__/
 .venv/
 .env
+retail_dbt/target/
+retail_dbt/logs/
+retail_dbt/dbt_packages/

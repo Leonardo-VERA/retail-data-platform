@@ -1,0 +1,10 @@
+12:04:36  Running with dbt=1.11.17
+12:04:37  State adapter: dbt-state v2.70.1 is enabled
+12:04:37  Registered adapter: postgres=1.11.0
+12:04:37  Found 17 models, 53 data tests, 1 seed, 11 sources, 482 macros
+12:04:37  
+12:04:37  Concurrency: 4 threads (target='dev')
+12:04:37  
+12:04:37  State adapter: No credentials for dbt State detected. To authenticate without a browser, set DBT_CLOUD_TOKEN and DBT_CLOUD_ACCOUNT_HOST environment variables. Otherwise, invoke dbt from an attached terminal to log in through the browser. See https://docs.getdbt.com/docs/deploy/dbt-state-cicd for more information.
+12:04:37  Building catalog
+12:04:37  Catalog written to /home/leonardo/code/perso/retail-data-platform/retail_dbt/target/catalog.json

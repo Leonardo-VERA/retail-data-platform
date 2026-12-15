@@ -1,0 +1,6 @@
+Clients lu : 5000
+Données d'origine : client_id unique -> C'est OK
+Lignes dans la copie : 5001
+Doublons affectés : 1
+Doublon détecté, chargement bloqué -> clients : client_id non unique
+Données d'origine toujours valides : True

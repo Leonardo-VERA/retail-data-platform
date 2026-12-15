@@ -1,5 +1,6 @@
 from pathlib import Path
 from datetime import date
+import os
 import random
 import pandas as pd
 from faker import Faker
@@ -11,7 +12,8 @@ fake = Faker("fr_FR")
 path = Path("data")
 path.mkdir(exist_ok=True)
 engine = create_engine(
-    "postgresql+psycopg2://admin:admin123@localhost:5432/retail_oltp"
+    "postgresql+psycopg2://admin:admin123@localhost:"
+    + os.environ.get("RETAIL_POSTGRES_PORT", "5432") + "/retail_oltp"
 )
 
 regions = {"Paris": "Île-de-France", "Lyon": "Auvergne-Rhône-Alpes", "Lille": "Hauts-de-France", "Bordeaux": "Nouvelle-Aquitaine", "Marseille": "Provence-Alpes-Côte d'Azur"}

@@ -1,0 +1,32 @@
+name: retail_dbt
+version: '1.0.0'
+config-version: 2
+profile: retail_dbt
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  retail_dbt:
+    staging:
+      +schema: dbt_stg
+      +materialized: view
+    intermediate:
+      +schema: dbt_int
+      +materialized: view
+    warehouse:
+      +schema: dbt_warehouse
+      +materialized: table
+    serving:
+      +schema: dbt_serving
+      +materialized: view
+
+seeds:
+  retail_dbt:
+    +schema: dbt_stg
+    jours_feries_fr:
+      +column_types:
+        date_ferie: date
+        nom: text

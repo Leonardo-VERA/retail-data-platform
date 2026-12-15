@@ -1,0 +1,55 @@
+flowchart LR
+    n0["staging.clients"]
+    n1["stg_clients"]
+    n2["staging.produits"]
+    n3["stg_produits"]
+    n4["staging.magasins"]
+    n5["stg_magasins"]
+    n6["staging.commandes"]
+    n7["stg_commandes"]
+    n8["staging.lignes_commandes"]
+    n9["stg_lignes_commandes"]
+    n10["jours_feries_fr"]
+    n11["dim_client"]
+    n12["dim_produit"]
+    n13["dim_magasin"]
+    n14["int_lignes_commandes_enrichies"]
+    n15["dim_date"]
+    n16["fact_ventes"]
+    n17["kpi_global"]
+    n18["ventes_mensuelles"]
+    n19["ventes_par_region"]
+    n20["ventes_par_categorie"]
+    n21["top_produits"]
+    n22["performance_magasins"]
+    n23["serving.kpi_global (SQL)"]
+    n24["comparer_kpi_sql"]
+    n0 --> n1
+    n2 --> n3
+    n4 --> n5
+    n6 --> n7
+    n8 --> n9
+    n1 --> n11
+    n3 --> n12
+    n5 --> n13
+    n9 --> n14
+    n7 --> n14
+    n10 --> n15
+    n14 --> n16
+    n15 --> n16
+    n11 --> n16
+    n12 --> n16
+    n13 --> n16
+    n16 --> n17
+    n16 --> n18
+    n15 --> n18
+    n16 --> n19
+    n13 --> n19
+    n16 --> n20
+    n12 --> n20
+    n16 --> n21
+    n12 --> n21
+    n16 --> n22
+    n13 --> n22
+    n23 --> n24
+    n17 --> n24
