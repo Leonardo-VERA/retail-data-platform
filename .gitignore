@@ -6,3 +6,5 @@ __pycache__/
 retail_dbt/target/
 retail_dbt/logs/
 retail_dbt/dbt_packages/
+retail_dbt/.user.yml
+indications_tp/

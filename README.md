@@ -15,77 +15,104 @@ dans `retail_dw.staging`. Les scripts SQL alimentent ensuite le modèle en étoi
 `warehouse` et exposent les indicateurs dans les vues `serving`. Tous les montants
 sont exprimés en euros hors taxes. Les données sont synthétiques.
 
-## Lancer le projet
 
-Prérequis : Docker avec Compose et Python 3 avec `venv`. Exécuter les commandes
-depuis la racine du dépôt. Sous Windows, remplacer l'activation par
-`.venv\Scripts\Activate.ps1` dans PowerShell.
+# RetailMarket Data Platform
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+> Construire un petit entrepôt de données de A à Z : des données de caisse brutes jusqu’à des indicateurs prêts pour un tableau de bord, d’abord en SQL pur, puis avec **dbt**.
 
-docker compose up -d --wait
-python generate.py
-docker compose exec -T postgres psql -X -U admin -d retail_dw -v ON_ERROR_STOP=1 < sql/01-schema.sql
-python ingest.py
-docker compose exec -T postgres psql -X -U admin -d retail_dw -v ON_ERROR_STOP=1 < sql/02-chargement.sql
-docker compose exec -T postgres psql -X -U admin -d retail_dw -v ON_ERROR_STOP=1 < sql/03-analyses.sql
-docker compose exec -T postgres psql -X -U admin -d retail_dw -v ON_ERROR_STOP=1 < sql/04-serving.sql
-docker compose exec -T postgres psql -X -U admin -d retail_dw -v ON_ERROR_STOP=1 < sql/05-controles.sql
+Projet réalisé dans le cadre du TP1 « Construction d’un Data Warehouse » (M2 Data Engineering). Les données sont **synthétiques** et tous les montants sont en **euros HT**.
+
+---
+
+## Le problème
+
+RetailMarket, une enseigne fictive de 20 magasins, veut répondre à des questions simples :
+
+- Combien vend-on par mois, par région, par catégorie ?
+- Quels produits se vendent le plus ? Quels magasins performent ?
+- Quelle marge fait-on, et quel est le panier moyen ?
+
+Les réponses sont éparpillées : les ventes sont dans la base de caisse (PostgreSQL), le catalogue et les magasins dans des CSV, les clients dans un JSON. Et on ne veut **pas** lancer de grosses requêtes d’analyse sur la base de caisse, qui doit rester rapide pour encaisser.
+
+**La solution : un entrepôt de données séparé**, alimenté en ELT (on charge d’abord, on transforme ensuite), avec un modèle en étoile pensé pour l’analyse.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Sources
+        A[(retail_oltp<br/>commandes, lignes)]
+        B[produits.csv<br/>magasins.csv]
+        C[clients.json]
+    end
+    A & B & C -->|Extract| I[ingest.py<br/>contrôles qualité]
+    I -->|Load| S[(staging<br/>données brutes)]
+    S -->|Transform SQL| W[(warehouse<br/>étoile)]
+    W --> V[(serving<br/>6 vues KPI)]
 ```
 
-Ce parcours initialise **une base vide**. `generate.py` recrée les tables de
-commandes de `retail_oltp` ; les scripts de création et de chargement ne sont pas
-idempotents et échouent s'ils sont relancés sur une base déjà initialisée. Les
-analyses, les vues `04-serving.sql` et les contrôles peuvent être relancés.
+| Zone | Contenu | À quoi ça sert |
+|---|---|---|
+| `staging` | Copie brute et contrôlée des 5 sources | Point d’entrée unique, rien n’est transformé |
+| `warehouse` | 4 dimensions + 1 table de faits | Le modèle d’analyse |
+| `serving` | 6 vues d’indicateurs | Ce que consomment un dashboard ou une API |
 
-PostgreSQL écoute uniquement sur `127.0.0.1:5432` par défaut. Si ce port est
-occupé, définir `export RETAIL_POSTGRES_PORT=55432` avant de lancer Docker et les
-scripts Python ; une valeur libre différente peut également être choisie. Les
-identifiants `admin` / `admin123` sont destinés uniquement à ce TP local.
+### Le modèle en étoile
 
-Pour arrêter PostgreSQL en conservant le volume et les données pour la suite :
+Grain : **une ligne de commande** (le niveau le plus fin, tout le reste s’en déduit).
 
-```bash
-docker compose stop
+```mermaid
+erDiagram
+    DIM_DATE ||--o{ FACT_VENTES : date_key
+    DIM_CLIENT ||--o{ FACT_VENTES : client_key
+    DIM_PRODUIT ||--o{ FACT_VENTES : produit_key
+    DIM_MAGASIN ||--o{ FACT_VENTES : magasin_key
+    FACT_VENTES {
+        bigint ligne_id
+        bigint commande_id
+        int quantite
+        numeric chiffre_affaires
+        numeric cout_total
+        numeric marge
+    }
 ```
 
-Le [compte rendu](docs/rendu.md) présente le modèle, les réponses et les
-résultats. Les sorties de contrôle sont dans [docs/captures](docs/captures/).
+Pourquoi l’étoile plutôt que le flocon ? Une seule jointure par axe d’analyse, des requêtes simples pour la BI, et une redondance négligeable (500 produits). L’étoile optimise la lecture, et un entrepôt est surtout lu.
 
-## Bonus : modèles dbt
+---
 
-Après avoir terminé le parcours SQL et pendant que PostgreSQL fonctionne, installer
-les dépendances optionnelles dans l'environnement Python, puis exécuter :
+## Ce que ça donne
 
-```bash
-python -m pip install -r requirements-dbt.txt
-cd retail_dbt
-dbt debug --profiles-dir .
-dbt build --profiles-dir .
-dbt docs generate --profiles-dir .
-dbt docs serve --profiles-dir .
-```
+| Indicateur | Valeur |
+|---|---:|
+| Chiffre d’affaires | 140 538 248 € |
+| Marge | 49 970 296 € (35,56 %) |
+| Commandes | 20 000 |
+| Panier moyen | 7 026,91 € |
+| Faits chargés | 59 722 lignes, 0 incohérence |
 
-La dernière commande démarre le site local de documentation dbt, où le graphe
-de dépendances est consultable ; l'arrêter avec `Ctrl+C`. `dbt build` crée les
-schémas `dbt_stg`, `dbt_int`, `dbt_warehouse` et `dbt_serving`, sans écraser
-les schémas SQL initiaux. Il teste les sources, les dimensions, les faits et la
-correspondance des six vues avec la couche `serving` du parcours SQL. Relancer
-`docker compose up -d --wait` depuis la racine si PostgreSQL a été arrêté.
+Le détail des réponses du TP est dans [`docs/rendu.md`](docs/rendu.md), les sorties des contrôles dans [`docs/captures/`](docs/captures/).
 
-Le profil du TP reprend les identifiants locaux ci-dessus et respecte
-`RETAIL_POSTGRES_PORT` ; `RETAIL_POSTGRES_HOST`, `RETAIL_POSTGRES_USER` et
-`RETAIL_POSTGRES_PASSWORD` permettent aussi de les modifier. Les clés des
-dimensions dbt sont des empreintes déterministes des clés métier, distinctes
-des clés `IDENTITY` de l'entrepôt SQL : les deux modèles doivent être utilisés
-séparément.
+---
 
-La dimension Date dbt est enrichie par un seed de jours fériés nationaux
-métropolitains pour 2025 et 2026, d'après le
-[calendrier API gouvernemental 2025](https://calendrier.api.gouv.fr/jours-feries/metropole/2025.json)
-et [Service Public pour 2026](https://www.service-public.gouv.fr/particuliers/actualites/A18558?lang=fr).
-Le seed ne couvre pas les éventuelles fêtes locales et doit être complété pour
-d'autres années.
+## Pourquoi passer à dbt ?
+
+La version SQL pur marche, mais en la construisant on a touché ses limites :
+
+| Problème rencontré en SQL pur | Ce que dbt apporte |
+|---|---|
+| Il faut lancer `01`, `02`, `04` dans le bon ordre, à la main | L’ordre est déduit des `ref()` entre modèles |
+| Relancer `02-chargement.sql` plante (`dim_date_pkey` existe déjà) | Chaque `dbt build` reconstruit tout proprement |
+| Les contrôles sont des requêtes à lancer et à lire | 53 tests automatiques, le build s’arrête au premier rouge |
+| La formule de la marge est recopiée partout | Une macro `montant()` écrite une seule fois |
+| La doc est un README écrit à la main | `dbt docs` génère la doc et le graphe des dépendances |
+
+L’idée de dbt tient en une phrase : **on écrit des `SELECT`, dbt s’occupe du reste** (créer les vues et les tables, dans le bon ordre, dans le bon schéma, et tester le résultat).
+
+```mermaid
+flowchart LR
+    S[(staging)] -->|source| STG[dbt_stg<br/>5 vues : typage]
+    STG -->|ref| INT[dbt_int<br/>calcul des montants]
+    INT -->|ref| WH[dbt_warehouse<br/>4 dims + fact_ventes]
