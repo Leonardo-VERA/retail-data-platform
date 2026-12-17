@@ -1,0 +1,14 @@
+# Connexion à l'entrepôt : tous les modèles du TP2 vont dans le schéma dbt_retail,
+# indépendant des schémas warehouse et serving du TP1.
+tp2_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: admin
+      pass: admin123
+      dbname: retail_dw
+      schema: dbt_retail
+      threads: 2

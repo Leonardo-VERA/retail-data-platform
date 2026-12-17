@@ -1,0 +1,12 @@
+version: 2
+
+# Tables brutes chargées par ingest.py (TP1) dans retail_dw.staging
+sources:
+  - name: retail_staging
+    schema: staging
+    tables:
+      - name: produits
+      - name: clients
+      - name: commandes
+      - name: lignes_commandes
+      - name: magasins

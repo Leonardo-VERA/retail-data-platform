@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_produits
+    columns:
+      - name: produit_id
+        data_tests: [unique, not_null]
+  - name: stg_clients
+    columns:
+      - name: client_id
+        data_tests: [unique, not_null]
+  - name: ventes_enrichies
+    columns:
+      - name: ligne_id
+        data_tests: [unique, not_null]
+      - name: produit_id
+        data_tests: [not_null]
+  - name: ventes_par_produit
+    columns:
+      - name: produit_id
+        data_tests: [unique, not_null]

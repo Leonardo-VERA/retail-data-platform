@@ -7,4 +7,8 @@ retail_dbt/target/
 retail_dbt/logs/
 retail_dbt/dbt_packages/
 retail_dbt/.user.yml
+tp2_dbt/target/
+tp2_dbt/logs/
+tp2_dbt/.user.yml
+datalake/
 indications_tp/
