@@ -12,3 +12,4 @@ tp2_dbt/logs/
 tp2_dbt/.user.yml
 datalake/
 indications_tp/
+docs/
